@@ -860,8 +860,12 @@ def build_misc():
     r = ""
     main = f'''<section class="section nf"><div class="wrap"><div class="big">404</div><div class="folio">Not found <b>Page missing</b></div><h1>This page has moved or doesn't exist</h1><span class="dbl is-in"></span>
 <p class="lead">Try our services page, or message us on WhatsApp and we'll point you in the right direction.</p>
-<div class="btn-row"><a class="btn" href="/services.html">Our services <span class="arr">↗</span></a><a class="btn btn--ghost" href="{WA_URL}">{ICON_WA} WhatsApp us</a><a class="link-arrow" href="/index.html">Home <span>→</span></a></div></div></section>'''
+<div class="btn-row"><a class="btn" href="services.html">Our services <span class="arr">↗</span></a><a class="btn btn--ghost" href="{WA_URL}">{ICON_WA} WhatsApp us</a><a class="link-arrow" href="index.html">Home <span>→</span></a></div></div></section>'''
     page("404.html", "Page not found | Noeta Advisory", "This page has moved or doesn't exist.", main, cta=False, solid=True)
+    # 404 can be served at any depth: set a base so relative links work at the site root or under a /repo/ subpath (GitHub Pages)
+    f404 = os.path.join(OUT, "404.html"); h = open(f404, encoding="utf-8").read()
+    base = "<script>(function(){var m=location.pathname.match(/^\\/(noeta)\\//i);document.write('<base href=\"'+(location.protocol==='file:'?'./':(m?'/'+m[1]+'/':'/'))+'\">');})();</script>"
+    open(f404, "w", encoding="utf-8").write(h.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n" + base, 1))
     main = f'''<section class="section nf"><div class="wrap"><div class="folio">Received <b>Thank you</b></div><h1>Thank you, we'll be in touch shortly</h1><span class="dbl"></span>
 <p class="lead">Your message has reached us and we will reply within one business day. For anything urgent, message us on WhatsApp.</p>
 <div class="btn-row"><a class="btn" href="index.html">Back to home <span class="arr">↗</span></a><a class="btn btn--ghost" href="{WA_URL}" target="_blank" rel="noopener">{ICON_WA} WhatsApp us</a></div></div></section>'''
