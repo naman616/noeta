@@ -1,0 +1,122 @@
+# Noeta Advisory — Design Guidelines (v2, "Clear Water")
+
+This guide describes the v2 look of the Noeta Advisory website. It follows the
+visual direction of the reference site Ronak chose: a calm deep-teal palette,
+a modern sans paired with an italic serif accent, pill buttons and soft rounded
+cards. Every new page, post graphic or document that should match the website
+follows these rules.
+
+> Content rules have not changed: brand-only voice ("we / us"), no personal names
+> or photos of people, no statistics or testimonials we can't verify, no TRN or
+> licence numbers, and legal work always "through licensed partners".
+
+---
+
+## 1. Personality
+
+- **Clear:** generous white space, one idea per section, short sentences.
+- **Calm and confident:** deep teal, quiet motion, no loud gradients or glow.
+- **Human:** an italic serif word in a headline adds warmth ("one trusted *adviser.*").
+- **Not generic:** no stock photos of people, no abstract 3D shapes, no navy and gold.
+
+## 2. Colour tokens
+
+| Token | Hex | Use |
+|---|---|---|
+| `--ink` | `#0E1B1D` | Headings, primary text on light |
+| `--text` | `#37474A` | Body copy |
+| `--muted` | `#6C7B7E` | Labels, captions, secondary text |
+| `--teal-950` | `#082327` | Top of hero gradient, footer |
+| `--teal-900` | `#0A2A2F` | Dark sections, dark cards |
+| `--teal-800` | `#0E3C45` | Hero gradient middle |
+| `--teal-700` | `#134B56` | **Accent**: italic serif words, links, active states |
+| `--teal-600` | `#1D5E68` | Hover on dark, chart lines |
+| `--teal-500` | `#2A6D76` | Gradient stop, icons |
+| `--mint` | `#A9D8DA` | Accent on dark (italic words, ticks, dots) |
+| `--mist` | `#E4EDEF` | Hairlines, chips, quiet fills |
+| `--mist-2` | `#F1F6F7` | Tinted section cards |
+| `--white` | `#FFFFFF` | Page background, cards |
+
+**Hero gradient (top to bottom):** `#082327 0%` → `#0E3C45 34%` → `#2A6D76 62%` → `#A9CCCF 84%` → `#FFFFFF 100%`.
+
+Rules: one accent colour (teal-700 on light, mint on dark). Red is used only for
+"due in 14 days or less" on deadlines (`#B04A3A`).
+
+## 3. Typography
+
+| Role | Font | Weight | Size (desktop) | Tracking | Line height |
+|---|---|---|---|---|---|
+| Display (H1) | Instrument Sans | 500 | 64–78px | −0.045em | 0.98 |
+| Section title (H2) | Instrument Sans | 500 | 44–54px | −0.04em | 1.04 |
+| Card title (H3) | Instrument Sans | 500 | 22–26px | −0.03em | 1.18 |
+| Accent word | Instrument Serif *italic* | 400 | same as heading | −0.02em | same |
+| Body | Instrument Sans | 400 | 17px | −0.01em | 1.55 |
+| Small / caption | Instrument Sans | 400 | 14.5px | 0 | 1.5 |
+| Eyebrow label | Instrument Sans | 500 | 12px, UPPERCASE | +0.09em | 1.2 |
+
+- Every H1/H2 may have **one** italic serif accent word, usually the last word, in teal-700 (mint on dark).
+- Numbers in process steps use Instrument Serif italic ("01", "02").
+- Fonts are embedded in `assets/css/fonts.css`, so the site works offline.
+
+## 4. Layout and spacing
+
+- Max content width **1200px**, side padding `clamp(20px, 4vw, 40px)`.
+- Section padding `clamp(80px, 10vw, 140px)` top and bottom.
+- Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
+- Section header: eyebrow + H2 on the left, a short intro paragraph on the right, aligned to the bottom.
+- Tinted sections sit inside a rounded "sheet" (`--mist-2`, radius 28px) instead of full-bleed colour.
+
+## 5. Shape
+
+| Element | Radius |
+|---|---|
+| Buttons, chips, pills, nav CTA | 100px (pill) |
+| Cards | 24px |
+| Large sheets, CTA block, hero arch base | 28–40px |
+| Hero arch | top 260px (semi-circle), bottom 28px |
+| Inputs | 14px |
+
+Borders are 1px `--mist` on light and `rgba(255,255,255,.14)` on dark. Shadows are rare and soft:
+`0 30px 60px -40px rgba(8,35,39,.45)`.
+
+## 6. Components
+
+- **Eyebrow:** 6px dot + uppercase label. On the hero it sits in a glass pill.
+- **Primary button:** white (on dark) or teal-900 (on light) pill, label + a 28px round icon badge with an arrow on the right. On hover the badge rotates −45° and nudges right.
+- **Secondary button:** glass pill (`rgba(255,255,255,.1)`, 1px white 18% border) on dark, outline pill on light.
+- **Glass card (on dark):** `rgba(255,255,255,.08)` fill, 1px white 14% border, 20px blur, radius 24px.
+- **Chip:** small pill, 1px border, 13px text.
+- **Service list:** big numbered rows (01–16, 26–36px title) with a round icon button; the active row turns teal and a sticky detail panel on the right updates.
+- **Comparison:** two cards side by side, "Many advisers" (light, × marks) versus "Noeta Advisory" (dark, ✓ marks in mint).
+- **Process:** dark section, horizontal line with dots, glass cards with serif italic numerals.
+- **CTA block:** rounded teal gradient card with a self-drawing line chart on the right.
+- **Footer:** teal-950 background, wordmark, link columns, disclaimer line.
+- **Floating WhatsApp:** teal-900 pill bottom-right on every page.
+
+## 7. Motion
+
+- Easing `cubic-bezier(.2,.7,.1,1)`; durations 0.5–0.9s; stagger 60–80ms.
+- Reveal on scroll: fade + 24px rise. Headlines rise line by line.
+- Hero rings slowly rotate (60s per turn). Marquee of jurisdictions scrolls continuously and pauses on hover.
+- Process line fills left to right; chart lines draw themselves (stroke-dashoffset).
+- Counters count up once. Cards lift 4px on hover.
+- All motion switches off under `prefers-reduced-motion`.
+
+## 8. Imagery
+
+- One photograph only: the consultant portrait in the home hero arch (assets/img/hero-portrait.jpg), cropped by the arch, with a soft teal fade at the bottom. Alt text "Noeta Advisory consultant"; never add a name or caption. No other photos of people or stock imagery anywhere else; inner pages use gradients and glass cards with real content.
+- Insight covers: teal gradient tiles with the category in serif italic.
+- Logo on the website: the "Noeta / ADVISORY" wordmark set in Instrument Sans with a small round mark, in white on dark and ink on light. (The original green Caslon logo files stay available for documents until Ronak decides.)
+
+## 9. Accessibility
+
+- Text contrast at least 4.5:1 (body `#37474A` on white passes; mint only on teal-900 or darker).
+- Visible focus ring: 2px teal-700 (mint on dark), 3px offset.
+- One H1 per page, logical heading order, alt text on images, keyboard-operable menus and tabs.
+
+## 10. Files
+
+- `assets/css/site.css`: all styles, tokens at the top under `:root`.
+- `assets/css/fonts.css`: embedded Instrument Sans and Instrument Serif.
+- `assets/js/site.js`: menus, reveals, counters, service panel, deadlines, form.
+- `assets/js/deadlines.js`: editable deadline list.
