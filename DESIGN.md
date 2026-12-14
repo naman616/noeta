@@ -108,7 +108,7 @@ The site should feel as responsive to scroll as the reference: most things move 
   - Parallax in the hero: the text drifts down and fades, while the glass card and deadline card float up at different speeds. Inner page heroes blur and fade as you leave them.
   - Hero rings rotate with scroll, and the free-zone marquee also shifts with scroll.
   - The footer "NOETA" letters rise one by one as you reach the bottom of the page.
-- The header hides when scrolling down and returns when scrolling up.
+- **Navbar (copied from the reference):** full-width fixed bar, 76px, always dark teal glass `rgba(10,42,47,.82)` with an 18px backdrop blur. It never turns white. Links are white at 74% opacity; the current page and hover are 100% white; the "Free consultation" pill is white. On load it fades in from a blur. After 200px it slides up out of view when you scroll down, and slides back (0.45s) as soon as you scroll up. Direction is only read after a move of 6px or more, so small trackpad or wheel steps never make it jump back down by itself.
 - Counters count up once. Cards lift 4px on hover. Chart lines draw themselves.
 - All motion switches off under `prefers-reduced-motion`: content shows at once and nothing is scroll-linked.
 

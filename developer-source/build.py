@@ -205,7 +205,7 @@ def header(r, active):
   <a class="wordmark" href="{r}index.html" aria-label="Noeta Advisory home"><span class="mk" aria-hidden="true"></span><span class="nm">Noeta<small>ADVISORY</small></span></a>
   <nav aria-label="Main">
    <ul class="menu">
-    <li data-mega><button type="button" aria-expanded="false" aria-haspopup="true"{' style="color:var(--green)"' if active=="services" else ""}>Services {CHEV}</button>
+    <li data-mega><button type="button" aria-expanded="false" aria-haspopup="true"{' data-current="1"' if active=="services" else ""}>Services {CHEV}</button>
      <div class="mega" role="region" aria-label="Services menu"><div class="mega-inner">
       <div class="mega-intro"><div class="folio">16 service areas</div><h3>Everything your business needs, under one <em class="it" style="color:var(--mint)">roof.</em></h3><p>From your first licence to your last filing.</p><a class="link-arrow" href="{r}services.html">All services <span>→</span></a></div>
       <div class="mega-cols">{cols}</div></div></div></li>

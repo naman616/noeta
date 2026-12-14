@@ -26,7 +26,7 @@
   var waBtn = d.querySelector('.wa-float'), topBtn = d.querySelector('.to-top');
   function onScroll() {
     var y = w.scrollY || w.pageYOffset;
-    if (header) header.classList.toggle('is-scrolled', y > 8);
+    /* header stays dark glass at all scroll positions, as in the reference */
     if (waBtn) waBtn.classList.toggle('show', y > 240 || d.documentElement.scrollHeight < w.innerHeight * 1.6);
     if (topBtn) topBtn.classList.toggle('show', y > 1200);
     setHdr();
@@ -400,9 +400,15 @@
     ticking = false;
     var vh = w.innerHeight, y = w.scrollY;
     /* header hides going down, returns going up */
-    if (header && !root.classList.contains('menu-open') && !d.body.classList.contains('menu-open')) header.classList.toggle('hdr-hide', y > lastY + 2 && y > 400);
-    if (header && y < lastY - 2) header.classList.remove('hdr-hide');
-    lastY = y;
+    /* like the reference: hide after scrolling down a little, show as soon as you scroll up.
+       Direction is measured over several px so tiny wheel/trackpad steps never flip it. */
+    var dy = y - lastY;
+    if (Math.abs(dy) > 6) {
+      var open = root.classList.contains('menu-open') || d.body.classList.contains('menu-open') || (header && header.querySelector('.is-open'));
+      if (header) header.classList.toggle('hdr-hide', dy > 0 && y > 200 && !open);
+      lastY = y;
+    }
+    if (header && y <= 200) header.classList.remove('hdr-hide');
     if (rings) rings.style.transform = 'rotate(' + (y * 0.04).toFixed(2) + 'deg)';
     if (mq) mq.parentElement.style.transform = 'translateX(' + (-y * 0.08).toFixed(1) + 'px)';
     items.forEach(function (el) {
