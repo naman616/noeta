@@ -90,17 +90,27 @@ Borders are 1px `--mist` on light and `rgba(255,255,255,.14)` on dark. Shadows a
 - **Comparison:** two cards side by side, "Many advisers" (light, × marks) versus "Noeta Advisory" (dark, ✓ marks in mint).
 - **Process:** dark section, horizontal line with dots, glass cards with serif italic numerals.
 - **CTA block:** rounded teal gradient card with a self-drawing line chart on the right.
-- **Footer:** teal-950 background, wordmark, link columns, disclaimer line.
+- **Footer** (mirrors the reference): white background. (1) A mist "Deadline alerts" card with a pill label, a heading with an italic last word, and an email field plus a Subscribe pill (it opens the visitor's email app). (2) The brand column (wordmark, one-line description, phone, email, address), then three link columns, Explore, Resources and Connect, with small uppercase labels. (3) A giant "Noeta." wordmark spanning the full width (font size `100cqw / 3.25`, teal full stop). (4) A disclaimer line, then a hairline and the copyright with the legal links.
 - **Floating WhatsApp:** teal-900 pill bottom-right on every page.
 
 ## 7. Motion
 
-- Easing `cubic-bezier(.2,.7,.1,1)`; durations 0.5–0.9s; stagger 60–80ms.
-- Reveal on scroll: fade + 24px rise. Headlines rise line by line.
-- Hero rings slowly rotate (60s per turn). Marquee of jurisdictions scrolls continuously and pauses on hover.
-- Process line fills left to right; chart lines draw themselves (stroke-dashoffset).
-- Counters count up once. Cards lift 4px on hover.
-- All motion switches off under `prefers-reduced-motion`.
+The site should feel as responsive to scroll as the reference: most things move with the scroll position, not just once.
+
+- Easing `cubic-bezier(.2,.7,.1,1)`; reveal durations 0.8 to 1s; word stagger 55ms; block stagger 80ms.
+- **Headings** (every `h1`/`h2` in main, CTA and footer card): split into words; each word goes from blur 6px, 18px lower and transparent to sharp, one after another.
+- **Blocks** (paragraphs, cards, list items, FAQ rows, footer columns): blur 8px plus a 28px rise, fading up as they enter.
+- **Scroll-linked effects** (driven by `requestAnimationFrame` in `site.js`, using `data-sl`):
+  - `zoom`: photos and insight covers start at scale 1.22 and settle to 1 as you scroll past, drifting -4% to +4%.
+  - `grow`: big panels (services board, deadline sheet, process, CTA card) rise 40px and scale from 0.90 to 1.
+  - `lag`: cards in a row rise at different speeds (40px plus 28px per card) so they land in a cascade.
+  - `corner`: 2x2 grids slide in from their corners.
+  - Parallax in the hero: the text drifts down and fades, while the glass card and deadline card float up at different speeds. Inner page heroes blur and fade as you leave them.
+  - Hero rings rotate with scroll, and the free-zone marquee also shifts with scroll.
+  - The footer "Noeta." letters rise one by one as you reach the bottom of the page.
+- The header hides when scrolling down and returns when scrolling up.
+- Counters count up once. Cards lift 4px on hover. Chart lines draw themselves.
+- All motion switches off under `prefers-reduced-motion`: content shows at once and nothing is scroll-linked.
 
 ## 8. Imagery
 

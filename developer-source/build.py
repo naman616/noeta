@@ -247,26 +247,24 @@ def cta_band(r, heading="Have a business question? Ask us first.", text="Book a 
 
 
 def footer(r):
-    svcs = "".join(f'<li><a href="{r}services/{p["id"]}.html">{e(SHORT[p["id"]])}</a></li>' for p in PILLARS)
+    letters = "".join(f'<span class="ch">{c}</span>' for c in "Noeta") + '<span class="ch dot">.</span>'
     return f'''<footer class="site-footer">
  <div class="wrap">
-  <div class="f-top">
-   <div><a class="wordmark" href="{r}index.html" aria-label="Noeta Advisory home"><span class="mk" aria-hidden="true"></span><span class="nm">Noeta<small>ADVISORY</small></span></a><p class="tagline">Every business question, one trusted <em>adviser.</em></p></div>
-   <div class="f-col f-svc"><h4>Services</h4><ul>{svcs}</ul></div>
-   <div class="f-col"><h4>Firm</h4><ul>
-    <li><a href="{r}about.html">About us</a></li><li><a href="{r}business-setup.html">Business setup</a></li><li><a href="{r}packages.html">Packages</a></li>
-    <li><a href="{r}deadlines.html">Tax deadlines</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}faq.html">FAQ</a></li>
-    <li><a href="{r}assets/docs/Noeta-Corporate-Profile.pdf" download>Company profile (PDF)</a></li></ul></div>
-   <div class="f-col"><h4>Contact</h4><ul>
-    <li><a href="{WA_URL}" target="_blank" rel="noopener">WhatsApp {PHONE_DISPLAY}</a></li>
-    <li><a href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a></li>
-    <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="mailto:{EMAIL2}">{EMAIL2}</a></li>
-    <li>{e(ADDRESS)}</li>
-    <li><a href="https://www.linkedin.com/company/noeta-advisory" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+  <div class="f-news">
+   <div><span class="pill-dot">Deadline alerts</span><h2>UAE deadlines, <em>delivered.</em></h2><p>A short note before each VAT, corporate tax and e-invoicing deadline, plus the rule changes that matter to your business.</p></div>
+   <form class="f-sub-wrap" data-subscribe action="mailto:{EMAIL}" method="get"><div class="f-sub"><label class="sr-only" for="f-sub-email">Your email address</label><input id="f-sub-email" type="email" name="email" placeholder="Your email address" required autocomplete="email"><button class="btn btn--sm" type="submit">Subscribe <span class="arr">↗</span></button></div><p class="f-sub-note">Opens your email app to send the request. No spam, unsubscribe any time.</p></form>
   </div>
+  <div class="f-main">
+   <div class="f-brand"><a class="wordmark" href="{r}index.html" aria-label="Noeta Advisory home"><span class="mk" aria-hidden="true"></span><span class="nm">Noeta<small>ADVISORY</small></span></a><p>Every business question, one trusted adviser. Accounting, tax, setup and structuring in the UAE, under one roof.</p>
+    <p class="f-contact"><a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{e(ADDRESS)}</p></div>
+   <div class="f-col"><h4>Explore</h4><ul><li><a href="{r}index.html">Home</a></li><li><a href="{r}about.html">About</a></li><li><a href="{r}services.html">Services</a></li><li><a href="{r}packages.html">Packages</a></li><li><a href="{r}business-setup.html">Business setup</a></li></ul></div>
+   <div class="f-col"><h4>Resources</h4><ul><li><a href="{r}deadlines.html">Tax deadlines</a></li><li><a href="{r}insights.html">Insights</a></li><li><a href="{r}faq.html">FAQ</a></li><li><a href="{r}assets/docs/Noeta-Corporate-Profile.pdf" download>Company profile</a></li></ul></div>
+   <div class="f-col"><h4>Connect</h4><ul><li><a href="{r}contact.html">Contact</a></li><li><a href="{r}book.html">Free consultation</a></li><li><a href="{WA_URL}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="https://www.linkedin.com/company/noeta-advisory" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:{EMAIL2}">Email</a></li></ul></div>
+  </div>
+  <div class="f-big" aria-hidden="true"><div class="word">{letters}</div></div>
   <p class="f-disc">{e(DISCLAIMER)}</p>
   <div class="f-bottom"><span>© <span data-year>2026</span> Noeta Advisory. All rights reserved.</span>
-   <span class="f-legal"><a href="{r}privacy.html">Privacy Policy</a><a href="{r}terms.html">Terms of Use</a><a href="{r}disclaimer.html">Disclaimer</a><a href="{r}cookies.html">Cookie Policy</a></span></div>
+   <span class="f-legal"><a href="{r}privacy.html">Privacy Policy</a><a href="{r}terms.html">Terms of Use</a><a href="{r}disclaimer.html">Disclaimer</a><a href="{r}cookies.html">Cookies</a></span></div>
  </div>
 </footer>
 <a class="wa-float" href="{WA_URL}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{ICON_WA}<span class="lbl">Chat on WhatsApp</span></a>
@@ -414,9 +412,7 @@ def build_home():
   </div>
   <div class="arch-wrap rv rv-d2">
    <div class="arch">
-    <div class="big">16<small>service areas, one roof</small></div>
-    <svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D8DA" stop-opacity=".35"/><stop offset="1" stop-color="#A9D8DA" stop-opacity="0"/></linearGradient></defs>
-     <path class="ga" d="M0 230 C70 225 110 200 160 170 S250 150 290 110 S360 40 400 20 L400 260 L0 260Z"/><path class="gl" d="M0 230 C70 225 110 200 160 170 S250 150 290 110 S360 40 400 20"/></svg>
+    <img class="arch-photo" src="assets/img/hero-portrait.jpg" alt="Noeta Advisory consultant" width="900" height="1200" fetchpriority="high">
    </div>
    <div class="glass hero-card"><div class="t"><span>One adviser around you</span><span>16</span></div><h3>Setup, books, tax and structure, connected.</h3><div class="chips">{chips}</div></div>
    <a class="hero-next" href="deadlines.html" data-countdown="next"><span class="t">Next UAE deadline</span><span class="nx" data-cd-label>See the compliance calendar</span><span class="cd"><span><b style="display:inline;font-size:15px;margin:0">–</b> days to go</span><span>→</span></span></a>

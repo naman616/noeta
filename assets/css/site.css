@@ -602,3 +602,53 @@ a.card:hover .more span{background:var(--teal-700);border-color:var(--teal-700);
 }
 @media print{.site-header,.site-footer,.wa-float,.to-top,.cta-band,.mobile-panel{display:none!important}body{opacity:1}.rv,.stagger>*{opacity:1;transform:none}}
 @media (max-width:640px){.hero-card{display:none}.hero-next{left:6%;right:auto;bottom:-20px;width:88%}}
+
+/* ===== Scroll motion (v2.1) ===== */
+.motion .rv{filter:blur(8px);transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease),filter 1s var(--ease)}
+.motion .rv.is-in{filter:none;transform:none}
+.motion .wsplit .wd{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(18px);transition:opacity .8s var(--ease),filter .8s var(--ease),transform .8s var(--ease)}
+.motion .wsplit.is-in .wd{opacity:1;filter:none;transform:none}
+.motion .wsplit em .wd,.motion .wsplit .wd em{font-style:inherit}
+.motion [data-sl]{will-change:transform}
+.motion [data-sl="grow"]{transform-origin:50% 100%}
+.motion .arch,.motion .post-cover{overflow:hidden}
+.motion .post-cover[data-sl]{transform-origin:50% 50%}
+.post-card .post-cover{border-radius:inherit}
+.motion .rings{transform-origin:50% 50%;transition:none}
+.marquee{will-change:transform}
+.site-header{transition:background .35s,box-shadow .35s,border-color .35s,transform .45s var(--ease)}
+.site-header.hdr-hide{transform:translateY(-110%)}
+.menu-open .site-header{transform:none}
+@media (prefers-reduced-motion:reduce){.rv,.wsplit .wd,.f-big .ch{opacity:1!important;filter:none!important;transform:none!important}}
+
+/* ===== Footer (sample layout) ===== */
+.site-footer{background:#fff;color:var(--text);font-size:15px;padding:24px 0 30px;border-radius:0}
+.site-footer a{color:var(--ink);text-decoration:none;transition:color .2s}
+.site-footer a:hover{color:var(--teal-600)}
+.f-news{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:var(--mist-2);border:1px solid var(--mist);border-radius:28px;padding:52px 56px;margin-bottom:80px}
+.f-news .pill-dot{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.f-news .pill-dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal-600)}
+.f-news h2{font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.035em;margin:14px 0 12px;color:var(--ink);font-weight:500;line-height:1.1}
+.f-news h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--teal-700)}
+.f-news p{margin:0;color:var(--text);max-width:44ch}
+.f-sub{display:flex;align-items:center;background:#fff;border:1px solid var(--mist);border-radius:100px;padding:6px 6px 6px 22px;box-shadow:0 10px 30px -22px rgba(8,35,39,.35)}
+.f-sub input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);outline:none;min-width:0;padding:10px 0}
+.f-sub .btn{flex:none}
+.f-sub-note{font-size:12.5px;color:var(--muted);margin:10px 0 0 22px}
+.f-main{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.f-brand .wordmark{color:var(--ink);margin-bottom:18px}
+.f-brand p{margin:0;max-width:30ch;color:var(--text);line-height:1.55}
+.f-brand .f-contact{margin-top:18px;font-size:14px;line-height:1.8}
+.site-footer .f-col h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin:0 0 16px}
+.site-footer .f-col li{padding:6px 0}
+.site-footer .f-col li a{font-size:16px}
+.f-big{margin:70px 0 10px;container-type:inline-size;overflow:hidden;line-height:.8}
+.f-big .word{display:flex;justify-content:space-between;font-weight:500;letter-spacing:-.06em;color:var(--ink);font-size:calc(100cqw / 3.25);line-height:.86;padding-bottom:.04em}
+.f-big .ch{display:inline-block;will-change:transform}
+.f-big .ch.dot{color:var(--teal-600)}
+.site-footer .f-disc{color:var(--muted);border-top:1px solid var(--mist);border-bottom:0;padding:22px 0 0;margin-top:26px;font-size:12.5px}
+.site-footer .f-bottom{border-top:1px solid var(--mist);margin-top:18px;padding-top:22px;color:var(--muted);font-size:14px}
+.site-footer .f-legal a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.site-footer .f-legal a:hover{color:var(--ink)}
+@media (max-width:900px){.f-news{grid-template-columns:1fr;padding:36px 28px}.f-main{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
+@media (max-width:520px){.f-main{grid-template-columns:1fr}}
