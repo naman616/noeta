@@ -90,7 +90,7 @@ Borders are 1px `--mist` on light and `rgba(255,255,255,.14)` on dark. Shadows a
 - **Comparison:** two cards side by side, "Many advisers" (light, × marks) versus "Noeta Advisory" (dark, ✓ marks in mint).
 - **Process:** dark section, horizontal line with dots, glass cards with serif italic numerals.
 - **CTA block:** rounded teal gradient card with a self-drawing line chart on the right.
-- **Footer** (mirrors the reference): white background. (1) A mist "Deadline alerts" card with a pill label, a heading with an italic last word, and an email field plus a Subscribe pill (it opens the visitor's email app). (2) The brand column (wordmark, one-line description, phone, email, address), then three link columns, Explore, Resources and Connect, with small uppercase labels. (3) A giant "Noeta." wordmark spanning the full width (font size `100cqw / 3.25`, teal full stop). (4) A disclaimer line, then a hairline and the copyright with the legal links.
+- **Footer** (mirrors the reference): white background. (1) A mist "Deadline alerts" card with a pill label, a heading with an italic last word, and an email field plus a Subscribe pill (it opens the visitor's email app). (2) The brand column (wordmark, one-line description, phone, email, address), then three link columns, Explore, Resources and Connect, with small uppercase labels. (3) A giant "NOETA" wordmark in capitals, Instrument Sans 700, letter-spacing -0.045em, sized at `100cqw / 3.44` so it fills the full content width edge to edge. (4) A disclaimer line, then a hairline and the copyright with the legal links.
 - **Floating WhatsApp:** teal-900 pill bottom-right on every page.
 
 ## 7. Motion
@@ -107,7 +107,7 @@ The site should feel as responsive to scroll as the reference: most things move 
   - `corner`: 2x2 grids slide in from their corners.
   - Parallax in the hero: the text drifts down and fades, while the glass card and deadline card float up at different speeds. Inner page heroes blur and fade as you leave them.
   - Hero rings rotate with scroll, and the free-zone marquee also shifts with scroll.
-  - The footer "Noeta." letters rise one by one as you reach the bottom of the page.
+  - The footer "NOETA" letters rise one by one as you reach the bottom of the page.
 - The header hides when scrolling down and returns when scrolling up.
 - Counters count up once. Cards lift 4px on hover. Chart lines draw themselves.
 - All motion switches off under `prefers-reduced-motion`: content shows at once and nothing is scroll-linked.

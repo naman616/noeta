@@ -247,7 +247,7 @@ def cta_band(r, heading="Have a business question? Ask us first.", text="Book a 
 
 
 def footer(r):
-    letters = "".join(f'<span class="ch">{c}</span>' for c in "Noeta") + '<span class="ch dot">.</span>'
+    letters = "".join(f'<span class="ch">{c}</span>' for c in "NOETA")
     return f'''<footer class="site-footer">
  <div class="wrap">
   <div class="f-news">

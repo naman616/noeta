@@ -643,7 +643,7 @@ a.card:hover .more span{background:var(--teal-700);border-color:var(--teal-700);
 .site-footer .f-col li{padding:6px 0}
 .site-footer .f-col li a{font-size:16px}
 .f-big{margin:70px 0 10px;container-type:inline-size;overflow:hidden;line-height:.8}
-.f-big .word{display:flex;justify-content:space-between;font-weight:500;letter-spacing:-.06em;color:var(--ink);font-size:calc(100cqw / 3.25);line-height:.86;padding-bottom:.04em}
+.f-big .word{display:flex;justify-content:space-between;font-weight:700;letter-spacing:-.045em;color:var(--ink);font-size:calc(100cqw / var(--fbig,3.44));line-height:.78;padding-bottom:.02em;white-space:nowrap}
 .f-big .ch{display:inline-block;will-change:transform}
 .f-big .ch.dot{color:var(--teal-600)}
 .site-footer .f-disc{color:var(--muted);border-top:1px solid var(--mist);border-bottom:0;padding:22px 0 0;margin-top:26px;font-size:12.5px}
@@ -652,3 +652,5 @@ a.card:hover .more span{background:var(--teal-700);border-color:var(--teal-700);
 .site-footer .f-legal a:hover{color:var(--ink)}
 @media (max-width:900px){.f-news{grid-template-columns:1fr;padding:36px 28px}.f-main{grid-template-columns:1fr 1fr}.f-brand{grid-column:1/-1}}
 @media (max-width:520px){.f-main{grid-template-columns:1fr}}
+.f-big .ch:last-child{letter-spacing:0}
+.f-big .ch:first-child{margin-left:-.055em}
