@@ -114,7 +114,7 @@ The site should feel as responsive to scroll as the reference: most things move 
 
 ## 8. Imagery
 
-- One photograph only: the consultant portrait in the home hero arch (assets/img/hero-portrait.jpg), cropped by the arch, with a soft teal fade at the bottom. Alt text "Noeta Advisory consultant"; never add a name or caption. No other photos of people or stock imagery anywhere else; inner pages use gradients and glass cards with real content.
+- No photographs of people anywhere, including the hero. The home hero arch is brand artwork: the teal gradient with fine grid lines, a large italic "16 / service areas, one roof", three glass status rows (VAT return: Filed, Corporate tax: On track, E-invoicing: Ready by Jul 2027, with a pulsing dot on the last) and a growth line that draws itself.
 - Insight covers: teal gradient tiles with the category in serif italic.
 - Logo on the website: the "Noeta / ADVISORY" wordmark set in Instrument Sans with a small round mark, in white on dark and ink on light. (The original green Caslon logo files stay available for documents until Ronak decides.)
 
