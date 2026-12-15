@@ -18,12 +18,12 @@ WHAT IS INSIDE (58 pages)
                         countdowns and "Add to calendar" buttons
   insights.html         Notes from our LinkedIn posts (insights\ folder)
   about.html, faq.html, contact.html, book.html
-  privacy.html, terms.html, disclaimer.html, cookies.html  (DRAFTS: need legal review)
+  privacy.html, terms.html, disclaimer.html, cookies.html  (legal pages)
   assets\docs\          Company profile and Scope of Services PDFs (download buttons)
 
 HOW THE CONTACT FORM WORKS
   There is no server, so the form opens the visitor's own email app
-  (to info@noeta.ae, copy to contact@noeta.ae) or WhatsApp
+  (to info@noeta.ae) or WhatsApp
   (+971 55 876 3398) with their message already typed in.
 
 EASY UPDATES (open the file in Notepad)

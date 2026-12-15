@@ -9,7 +9,7 @@ from content import *  # noqa
 SVC_FILE, XLSX, POSTS, OUT = sys.argv[1:5]
 PILLARS = runpy.run_path(SVC_FILE)["PILLARS"]
 PACKAGES = runpy.run_path(SVC_FILE)["PACKAGES"]
-NOT_DIRECT = runpy.run_path(SVC_FILE)["NOT_DIRECT"]
+NOT_DIRECT = [x for x in runpy.run_path(SVC_FILE)["NOT_DIRECT"] if "tax agent" not in x.lower()]
 SV = {p["id"]: p for p in PILLARS}
 IDX = {p["id"]: i + 1 for i, p in enumerate(PILLARS)}
 e = html.escape
@@ -804,9 +804,8 @@ def build_faq():
 
 def contact_lines():
     return f'''<ul class="contact-lines">
- <li><small>WhatsApp</small><a href="{WA_URL}" target="_blank" rel="noopener">{PHONE_DISPLAY}</a></li>
- <li><small>Phone</small><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
- <li><small>Email</small><span><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{EMAIL2}">{EMAIL2}</a></span></li>
+ <li><small>Phone &amp; WhatsApp</small><span><a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a><br><a class="link-arrow" style="font-size:.9rem" href="{WA_URL}" target="_blank" rel="noopener">Chat on WhatsApp <span>↗</span></a></span></li>
+ <li><small>Email</small><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></li>
  <li><small>Office</small><span class="serif" style="font-size:1.2rem">{e(ADDRESS)}<br><a class="link-arrow" style="font-family:var(--sans);font-size:.9rem" href="https://www.google.com/maps/search/?api=1&query=DIFC%2C%20Dubai" target="_blank" rel="noopener">Open in Google Maps <span>→</span></a></span></li>
  <li><small>Hours</small><span>{e(HOURS)}</span></li>
 </ul>'''
@@ -855,9 +854,8 @@ def build_legal(path, title, h1, sections, desc):
     body = ""
     for h, t in sections:
         body += (f"<h2>{e(h)}</h2>" if h else "") + f"<p>{t}</p>"
-    main = page_hero(r, "Legal <b>Draft</b>", e(h1), None, [(h1, None)]) + f'''
+    main = page_hero(r, "Legal <b>Updated 15 December 2026</b>", e(h1), None, [(h1, None)]) + f'''
 <section class="section"><div class="wrap"><div class="legal">
- <div class="review-flag"><span aria-hidden="true">§</span><span><b>Draft for legal review.</b> This page is a starting draft and will be reviewed by a licensed UAE legal adviser before the website goes live.</span></div>
  {body}
  <p class="muted" style="margin-top:2em">Questions about this page? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 </div></div></section>'''

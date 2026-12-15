@@ -23,7 +23,7 @@ deadlines.html          UAE tax and compliance calendar (filters, countdowns, ad
 insights.html           Index of insight notes
 insights/               26 insight articles
 about.html  faq.html  contact.html  book.html  thank-you.html  404.html
-privacy.html  terms.html  disclaimer.html  cookies.html   Legal pages (drafts, see To-do)
+privacy.html  terms.html  disclaimer.html  cookies.html   Legal pages
 assets/css/             site.css (styles) and fonts.css (embedded fonts)
 assets/js/              site.js (interactions) and deadlines.js (deadline data)
 assets/img/             Favicons, social share image, hero portrait
@@ -51,7 +51,7 @@ The fonts are embedded as base64 in `assets/css/fonts.css`, so nothing is loaded
 
 ## Contact form
 
-There is no server. The form opens the visitor's own email app, addressed to info@noeta.ae with contact@noeta.ae copied, or opens WhatsApp (+971 55 876 3398), with the message already filled in. To receive submissions directly instead, connect the form (`form[data-enquiry]`, handled in `assets/js/site.js`) to Formspree, Netlify Forms or Zoho Forms.
+There is no server. The form opens the visitor's own email app, addressed to info@noeta.ae, or opens WhatsApp on +971 55 876 3398 (also the phone number), with the message already filled in. To receive submissions directly instead, connect the form (`form[data-enquiry]`, handled in `assets/js/site.js`) to Formspree, Netlify Forms or Zoho Forms.
 
 ## Deployment
 
@@ -67,9 +67,10 @@ There is no server. The form opens the visitor's own email app, addressed to inf
 
 ## To-do before launch
 
-- [ ] Legal review of the draft privacy, terms, disclaimer and cookie pages
-- [ ] Confirm business hours (currently Mon to Fri, 9:00 to 18:00) and the office address shown (DIFC, Dubai)
-- [ ] Confirm that the info@noeta.ae and contact@noeta.ae mailboxes are live
+- [x] Privacy Policy and Terms of Use written (December 2026)
+- [x] Business hours (Mon to Fri, 9:00 to 18:00) and the DIFC, Dubai address confirmed
+- [ ] Make sure the info@noeta.ae mailbox is live
+- [ ] Connect the custom domain (noeta.ae) when ready
 - [ ] Confirm the packages and the "from AED 3,600 / year" accounting price
 - [ ] Optional: add a booking widget (Zoho Bookings or Calendly) on `book.html`
 - [ ] Optional: analytics (if GA4 is added, add a cookie consent banner first)
@@ -79,7 +80,8 @@ There is no server. The form opens the visitor's own email app, addressed to inf
 - Brand-only voice: always "we / us", with no personal names anywhere.
 - No statistics, testimonials or client logos that cannot be verified.
 - No TRN or licence numbers.
-- Legal work is described as "through licensed legal partners where needed". The firm is never called a law firm, an audit firm or a registered tax agent.
+- Legal work is described as "through licensed legal partners where needed". The firm is never called a law firm or an audit firm, and the site makes no statements about tax-agent or FTA registration status.
+- One public email (info@noeta.ae) and one number for phone and WhatsApp (+971 55 876 3398).
 
 ---
 

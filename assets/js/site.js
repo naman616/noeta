@@ -276,7 +276,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (!check()) return;
       var subj = 'Free consultation request: ' + (val('service') || 'General question') + ' (' + val('name') + ')';
-      w.location.href = 'mailto:info@noeta.ae?cc=contact@noeta.ae&subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text());
+      w.location.href = 'mailto:info@noeta.ae?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text());
       done('Your email app should now be open with the message ready. Press send there to reach us.');
     });
     var wb = f.querySelector('[data-send-wa]');
