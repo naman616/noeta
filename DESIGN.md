@@ -93,6 +93,8 @@ Borders are 1px `--mist` on light and `rgba(255,255,255,.14)` on dark. Shadows a
 - **Footer** (mirrors the reference): white background. (1) A mist "Deadline alerts" card with a pill label, a heading with an italic last word, and an email field plus a Subscribe pill (it opens the visitor's email app). (2) The brand column (wordmark, one-line description, phone, email, address), then three link columns, Explore, Resources and Connect, with small uppercase labels. (3) A giant "NOETA" wordmark in capitals, Instrument Sans 700, letter-spacing -0.045em, sized at `100cqw / 3.44` so it fills the full content width edge to edge. (4) A disclaimer line, then a hairline and the copyright with the legal links.
 - **Floating WhatsApp:** teal-900 pill bottom-right on every page.
 
+- **Cookie banner:** a dark glass card fixed at the bottom left (full width on phones), with a short note, a Cookie Policy link and two pill buttons, Decline (outline) and Accept (white). It appears once, 0.9s after load. The choice is stored in localStorage as `noeta-cookie-choice` and can be reset from the Cookie Policy page. Any future analytics must check `window.noetaConsent()` before loading.
+
 ## 7. Motion
 
 The site should feel as responsive to scroll as the reference: most things move with the scroll position, not just once.

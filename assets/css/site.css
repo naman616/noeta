@@ -677,3 +677,15 @@ a.card:hover .more span{background:var(--teal-700);border-color:var(--teal-700);
 @media (max-width:1100px){.arch-wrap:has(.arch-art) .arch{width:100%}}
 @media (max-width:640px){.arch-wrap{height:auto}.arch-wrap .arch{position:relative;height:430px;width:100%}.arch-wrap .hero-next{position:relative;left:auto;right:auto;bottom:auto;width:100%;margin-top:14px;transform:none!important}}
 @media (max-width:640px){.arch-wrap .arch{height:470px}.arch-rows{top:190px}.arch-art .arch-line{height:22%}}
+
+/* Cookie banner */
+.cookie-bar{position:fixed;left:22px;bottom:22px;z-index:60;max-width:460px;background:rgba(10,42,47,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:rgba(255,255,255,.86);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:20px 22px;box-shadow:0 24px 60px -24px rgba(8,35,39,.6);font-size:14px;line-height:1.55;transform:translateY(20px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+.cookie-bar.show{transform:none;opacity:1}
+.cookie-bar p{margin:0 0 14px}
+.cookie-bar b{color:#fff;font-weight:500}
+.cookie-bar a{color:var(--mint)}
+.cookie-btns{display:flex;gap:10px;justify-content:flex-end}
+.cookie-bar .btn{background:#fff;color:var(--teal-900);border-color:#fff}
+.cookie-bar .btn .arr{display:none}
+.cookie-bar .btn--ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+@media (max-width:640px){.cookie-bar{left:12px;right:12px;bottom:12px;max-width:none}}

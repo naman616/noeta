@@ -444,3 +444,20 @@
     window.location.href = to + '?subject=' + encodeURIComponent('Subscribe me to UAE deadline alerts') + '&body=' + encodeURIComponent('Please add ' + em.value + ' to your UAE deadline alerts.');
   });
 })(document);
+
+/* Cookie banner: remembers Accept / Decline; no optional cookies are set either way */
+(function (w, d) {
+  var KEY = 'noeta-cookie-choice', bar = d.querySelector('[data-cookie-bar]');
+  function get() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { w.localStorage.setItem(KEY, v); } catch (e) {} }
+  function show() { if (!bar) return; bar.hidden = false; requestAnimationFrame(function () { bar.classList.add('show'); }); }
+  function hide() { if (!bar) return; bar.classList.remove('show'); setTimeout(function () { bar.hidden = true; }, 500); }
+  if (bar) {
+    bar.addEventListener('click', function (ev) { var b = ev.target.closest('[data-cookie]'); if (!b) return; set(b.getAttribute('data-cookie')); hide(); });
+    if (!get()) setTimeout(show, 900);
+  }
+  /* Hook for future analytics: only load when the visitor accepted */
+  w.noetaConsent = function () { return get() === 'accepted'; };
+  var reset = d.querySelector('[data-cookie-reset]');
+  if (reset) reset.addEventListener('click', function () { try { w.localStorage.removeItem(KEY); } catch (e) {} show(); });
+})(window, document);

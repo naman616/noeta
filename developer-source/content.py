@@ -158,7 +158,8 @@ DISCLAIMER_PAGE = [
     ("Outcomes", "Approvals, registrations, refunds and similar decisions rest with the relevant authorities, free zones and banks. We cannot guarantee any particular outcome or timeline."),
 ]
 COOKIES = [
-    (None, "This website uses no analytics, advertising or tracking cookies. It works without storing cookies on your device, apart from any strictly necessary data your browser keeps to display the pages."),
-    ("Third-party links", "When you click through to WhatsApp, LinkedIn, Google Maps or a government portal, those websites may set their own cookies under their own policies."),
-    ("Future changes", "If we add analytics or similar tools in future, we will ask for your consent first through a cookie banner and update this page. Last updated: 15 December 2026."),
+    (None, "This Cookie Policy explains how this website uses cookies and similar technologies. In short: we use no analytics, advertising or tracking cookies."),
+    ("What we use", "<b>Strictly necessary storage only.</b> When you choose Accept or Decline in our cookie banner, your browser stores that choice (an item called <code>noeta-cookie-choice</code> in local storage) so the banner does not appear on every page. It contains no personal data and is never sent to us. Our hosting provider may also process technical data such as your IP address to deliver pages securely."),
+    ("Your choice", "Declining has no effect on how the website works, because we set no optional cookies. If we add analytics or similar tools in future, they will run only after you click Accept, and this page will list them. You can change your choice at any time with the button below, or by clearing your browser's site data. <br><br><button type=\"button\" class=\"btn btn--sm btn--ghost\" data-cookie-reset>Change cookie choice</button>"),
+    ("Third-party links", "When you click through to WhatsApp, LinkedIn, Google Maps or a government portal, those websites may set their own cookies under their own policies. Last updated: 15 December 2026."),
 ]

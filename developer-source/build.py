@@ -264,9 +264,13 @@ def footer(r):
   <div class="f-big" aria-hidden="true"><div class="word">{letters}</div></div>
   <p class="f-disc">{e(DISCLAIMER)}</p>
   <div class="f-bottom"><span>© <span data-year>2026</span> Noeta Advisory. All rights reserved.</span>
-   <span class="f-legal"><a href="{r}privacy.html">Privacy Policy</a><a href="{r}terms.html">Terms of Use</a><a href="{r}disclaimer.html">Disclaimer</a><a href="{r}cookies.html">Cookies</a></span></div>
+   <span class="f-legal"><a href="{r}privacy.html">Privacy Policy</a><a href="{r}terms.html">Terms of Use</a><a href="{r}disclaimer.html">Disclaimer</a><a href="{r}cookies.html">Cookie Policy</a></span></div>
  </div>
 </footer>
+<div class="cookie-bar" role="region" aria-label="Cookie notice" data-cookie-bar hidden>
+ <p><b>Cookies.</b> We use only what the site needs to work, and no tracking or advertising cookies. If we ever add analytics, they will only run with your consent. <a href="{r}cookies.html">Cookie Policy</a></p>
+ <div class="cookie-btns"><button type="button" class="btn btn--sm btn--ghost" data-cookie="declined">Decline</button><button type="button" class="btn btn--sm" data-cookie="accepted">Accept</button></div>
+</div>
 <a class="wa-float" href="{WA_URL}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">{ICON_WA}<span class="lbl">Chat on WhatsApp</span></a>
 <button class="to-top" type="button" aria-label="Back to top">↑</button>'''
 
@@ -405,7 +409,6 @@ def build_home():
  <svg class="rings" viewBox="0 0 900 900" aria-hidden="true"><circle cx="450" cy="450" r="440"/><circle cx="450" cy="450" r="350"/><circle cx="450" cy="450" r="260" stroke-dasharray="4 10"/></svg>
  <div class="wrap hero-grid">
   <div>
-   <div class="pill-eyebrow rv">Accounting · Tax · Setup · DIFC, Dubai</div>
    <h1><span class="h-line"><span>Every business question,</span></span><span class="h-line"><span>one trusted <em>adviser.</em></span></span></h1>
    <p class="lead rv rv-d2">Company setup, accounting, VAT, corporate tax, structuring and compliance in the UAE, handled under one roof from DIFC, Dubai.</p>
    <div class="btn-row rv rv-d3"><a class="btn btn--paper" href="services.html">Explore our services <span class="arr">↗</span></a><a class="btn btn--glass" href="{WA_URL}" target="_blank" rel="noopener">{ICON_WA} Chat on WhatsApp</a></div>
