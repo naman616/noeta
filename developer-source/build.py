@@ -177,6 +177,10 @@ def load_deadlines(path):
 
 
 DEADLINES = load_deadlines(XLSX)
+for _d in DEADLINES:
+    for _k in ("title", "who"):
+        if isinstance(_d.get(_k), str):
+            _d[_k] = re.sub(r",? \(?per RSM's 2026 Pillar Two guide\)?", "", _d[_k])
 
 # ------------------------------------------------------------------ chrome
 ICON_WA = '<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.1 8.3c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.6 1.3 1.9 2.7 2.5.2.1.4.1.5-.1l.6-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.2.3.4 0 .5-.2 1.1-.6 1.4-.5.4-1.3.6-2.2.3-1.3-.4-2.6-1.2-3.7-2.4-1-1.1-1.7-2.3-1.9-3.3-.1-.8.1-1.5.4-2Z" fill="currentColor"/></svg>'
@@ -314,6 +318,9 @@ def page(path, title, desc, main, active=None, cta=True, cta_kw=None, schema=Non
 </body>
 </html>
 '''
+    doc = pen_strike(doc)
+    _pc = iter(range(1, 999))
+    doc = re.sub(r'<svg class="pen-s".*?</svg>', lambda m: m.group(0).replace('penG', 'penG%d' % next(_pc)), doc, flags=re.S)
     full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     open(full, "w", encoding="utf-8").write(doc)
@@ -326,9 +333,34 @@ def crumbs(r, items):
     return f'<nav aria-label="Breadcrumb"><ol class="crumbs">{li}</ol></nav>'
 
 
+PEN_SVG = ('<svg class="pen-s" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">'
+           '<defs><linearGradient id="penG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".55"/>'
+           '<stop offset=".35" stop-color="currentColor"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs>'
+           '<path fill="url(#penG)" d="M2 18.5 C 30 14.5, 82 10, 140 8.6 C 166 8, 186 6.8, 198 4.8 C 189 10.4, 168 14, 140 15 C 92 16.6, 42 18.8, 5 21.4 Q 0.5 21.2 2 18.5 Z"/></svg>')
+
+
+def pen_strike(doc):
+    """Replace the old double line under a heading with an animated pen stroke under its italic last word."""
+    def fix(m):
+        open_t, tag, inner, close_t = m.group(1), m.group(2), m.group(4), m.group(5)
+        if "<em" not in inner:
+            # wrap the last word of the visible text in <em>
+            mm = re.search(r"([^\s<>]+)(\s*(?:</span>)?\s*)$", inner)
+            if not mm:
+                return m.group(0)
+            inner = inner[:mm.start(1)] + "<em>" + mm.group(1) + "</em>" + mm.group(2)
+        i = inner.rfind("<em")
+        j = inner.rfind("</em>")
+        inner = inner[:i] + '<em class="pen"' + inner[i + 3:j] + PEN_SVG + inner[j:]
+        return open_t + inner + close_t
+    return re.sub(r'(<(h1|h2)([^>]*)>)(.*?)(</\2>)\s*<span class="dbl[^"]*"></span>', fix, doc, flags=re.S)
+
+
 def em_last(t):
-    if "<" in t or " " not in t:
+    if "<" in t:
         return t
+    if " " not in t:
+        return f"<em>{t}</em>"
     a, b = t.rsplit(" ", 1)
     return f"{a} <em>{b}</em>"
 
@@ -350,9 +382,9 @@ def page_hero(r, folio, h1, lead, crumb_items, big=None, extra=""):
 
 def lrows(r, ids):
     out = ""
-    for i in ids:
+    for k, i in enumerate(ids, 1):
         p = SV[i]
-        out += f'''<li class="lrow"><a href="{r}services/{i}.html" data-n="{ref(IDX[i])}" data-title="{e(p["title"])}" data-short="{e(p["short"])}" data-groups="{e("|".join(g[0].split(" (")[0] for g in p["groups"]))}"><span class="ref">{ref(IDX[i])}</span><span class="tt">{e(p["title"])}</span><span class="sm">{e(p["short"])}</span><span class="go" aria-hidden="true">↗</span></a></li>'''
+        out += f'''<li class="lrow"><a href="{r}services/{i}.html" data-n="{ref(IDX[i])}" data-title="{e(p["title"])}" data-short="{e(p["short"])}" data-groups="{e("|".join(g[0].split(" (")[0] for g in p["groups"]))}"><span class="ref">{k:02d}</span><span class="tt">{e(p["title"])}</span><span class="sm">{e(p["short"])}</span><span class="go" aria-hidden="true">↗</span></a></li>'''
     return out
 
 
@@ -409,7 +441,7 @@ def build_home():
  <svg class="rings" viewBox="0 0 900 900" aria-hidden="true"><circle cx="450" cy="450" r="440"/><circle cx="450" cy="450" r="350"/><circle cx="450" cy="450" r="260" stroke-dasharray="4 10"/></svg>
  <div class="wrap hero-grid">
   <div>
-   <h1><span class="h-line"><span>Every business question,</span></span><span class="h-line"><span>one trusted <em>adviser.</em></span></span></h1>
+   <h1><span class="h-line"><span>Every business question,</span></span><span class="h-line"><span>one trusted <em class="pen">adviser.{PEN_SVG}</em></span></span></h1>
    <p class="lead rv rv-d2">Company setup, accounting, VAT, corporate tax, structuring and compliance in the UAE, handled under one roof from DIFC, Dubai.</p>
    <div class="btn-row rv rv-d3"><a class="btn btn--paper" href="services.html">Explore our services <span class="arr">↗</span></a><a class="btn btn--glass" href="{WA_URL}" target="_blank" rel="noopener">{ICON_WA} Chat on WhatsApp</a></div>
   </div>
@@ -650,8 +682,9 @@ def build_setup():
 <section class="section section--white">
  <div class="wrap">
   <div class="section-head"><div><div class="folio rv">Roadmap <b>First 90 days</b></div><h2 class="rv">Your first 90 days in the UAE, in order</h2></div><p class="rv">The order you do things in decides how fast you start trading. {f'<a href="insights/{rp["slug"]}.html">Read the full note</a>.' if rp else ""}</p></div>
-  <div class="light-steps"><div class="steps" style="grid-template-columns:repeat(3,1fr)"><span class="bar"></span>{road}</div></div>
-  <div class="grid-3 stagger" style="margin-top:64px">
+  <div class="light-steps"><div class="steps steps-3"><span class="bar"></span>{road}</div></div>
+  <div class="section-head" style="margin-top:96px"><div><div class="folio rv">Services <b>Setup</b></div><h2 class="rv">What we handle for <em>you</em></h2></div><p class="rv">Formation, bank account and visas, run as one project with one point of contact.</p></div>
+  <div class="grid-3 stagger">
    <a class="card" href="services/business-setup.html"><span class="ref"><span>No. 01</span></span><h3>Business Setup &amp; Incorporation</h3><p>The full scope: pre-incorporation advice to establishment card.</p><span class="more">Learn more <span>↗</span></span><span class="cardline"></span></a>
    <a class="card" href="services/banking.html"><span class="ref"><span>No. {ref(IDX["banking"])}</span></span><h3>Bank Account Opening</h3><p>{e(SV["banking"]["short"])}</p><span class="more">Learn more <span>↗</span></span><span class="cardline"></span></a>
    <a class="card" href="services/visas.html"><span class="ref"><span>No. {ref(IDX["visas"])}</span></span><h3>Visa &amp; Immigration</h3><p>{e(SV["visas"]["short"])}</p><span class="more">Learn more <span>↗</span></span><span class="cardline"></span></a>
@@ -785,7 +818,7 @@ def build_about():
 <section class="section section--white">
  <div class="wrap split">
   <div><div class="folio rv">Our partner network <b>Licensed</b></div><h2 class="rv">One contact, with licensed partners where the law requires</h2><span class="dbl"></span></div>
-  <div><p class="lead rv">Some services must, by law, be delivered by licensed professionals. For statutory audit, legal representation, regulated financial services and formal tax-agent representation, we work with trusted UAE-licensed partners, and we remain your single point of contact throughout.</p>
+  <div><p class="lead rv">Some services must, by law, be delivered by licensed professionals. For statutory audit, legal representation, and regulated financial services, we work with trusted UAE-licensed partners, and we remain your single point of contact throughout.</p>
   <div class="article rv"><ul>{nd}</ul></div>
   <div class="btn-row rv"><a class="btn" href="assets/docs/Noeta-Corporate-Profile.pdf" download>Download our company profile (PDF) ↓</a><a class="btn btn--ghost" href="book.html">Book a free consultation <span class="arr">↗</span></a></div></div>
  </div>
@@ -844,7 +877,7 @@ def build_book():
 </section>
 <section class="section section--white" id="form">
  <div class="wrap split">
-  <div><div class="folio rv">Your details <b>Takes a minute</b></div><h2 class="rv">Tell us about your business</h2><span class="dbl"></span><div class="light-steps"><div class="steps" style="grid-template-columns:1fr;gap:14px;padding-top:0"><div class="step"><div class="no">1</div><p>We confirm a time within one business day.</p></div><div class="step"><div class="no">2</div><p>A 30-minute call on WhatsApp, phone or video.</p></div><div class="step"><div class="no">3</div><p>If you want us to proceed, a written proposal with a fixed fee.</p></div></div></div></div>
+  <div><div class="folio rv">Your details <b>Takes a minute</b></div><h2 class="rv">Tell us about your business</h2><span class="dbl"></span><div class="light-steps"><div class="steps steps-v"><div class="step"><div class="no">1</div><p>We confirm a time within one business day.</p></div><div class="step"><div class="no">2</div><p>A 30-minute call on WhatsApp, phone or video.</p></div><div class="step"><div class="no">3</div><p>If you want us to proceed, a written proposal with a fixed fee.</p></div></div></div></div>
   <div class="rv">{enquiry_form(r)}</div>
  </div>
 </section>'''

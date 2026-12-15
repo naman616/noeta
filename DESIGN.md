@@ -103,14 +103,16 @@ The site should feel as responsive to scroll as the reference: most things move 
 - **Headings** (every `h1`/`h2` in main, CTA and footer card): split into words; each word goes from blur 6px, 18px lower and transparent to sharp, one after another.
 - **Blocks** (paragraphs, cards, list items, FAQ rows, footer columns): blur 8px plus a 28px rise, fading up as they enter.
 - **Scroll-linked effects** (driven by `requestAnimationFrame` in `site.js`, using `data-sl`):
-  - `zoom`: photos and insight covers start at scale 1.22 and settle to 1 as you scroll past, drifting -4% to +4%.
-  - `grow`: big panels (services board, deadline sheet, process, CTA card) rise 40px and scale from 0.90 to 1.
-  - `lag`: cards in a row rise at different speeds (40px plus 28px per card) so they land in a cascade.
-  - `corner`: 2x2 grids slide in from their corners.
+  - `zoom`: arch artwork starts at scale 1.22 and settles to 1 as you scroll past, drifting -4% to +4%. Insight covers do not zoom (it made cards uneven).
+  - `grow`: big panels (services board, deadline sheet, process, CTA card) rise 30px, scale from 0.94 to 1 and fade from 0.6 to 1. Anything near the end of the page is shown fully once you reach the bottom.
+  - `lag`: cards in a row rise at different speeds (30px plus 18px per card) so they land in a cascade. Desktop only (over 900px); on phones cards would overlap.
+  - `corner`: 2x2 grids slide in from their corners. Desktop only.
   - Parallax in the hero: the text drifts down and fades, while the glass card and deadline card float up at different speeds. Inner page heroes blur and fade as you leave them.
   - Hero rings rotate with scroll, and the free-zone marquee also shifts with scroll.
   - The footer "NOETA" letters rise one by one as you reach the bottom of the page.
 - **Navbar (copied from the reference):** full-width fixed bar, 76px, always dark teal glass `rgba(10,42,47,.82)` with an 18px backdrop blur. It never turns white. Links are white at 74% opacity; the current page and hover are 100% white; the "Free consultation" pill is white. On load it fades in from a blur. After 200px it slides up out of view when you scroll down, and slides back (0.45s) as soon as you scroll up. Direction is only read after a move of 6px or more, so small trackpad or wheel steps never make it jump back down by itself.
+- **Pen-strike (replaces the old double underline):** the italic last word of every hero heading and of key section headings carries ONE thick, tapered, hand-drawn swash beneath it (thin start, full body, flicked tip, soft fade-in at the left, faint shadow), like a confident marker stroke. It wipes in from left to right over 0.85s once the heading is in view. Mint on dark backgrounds, deep teal #1D5E68 on light. Each SVG gets its own gradient id (penG1, penG2...). Under reduced motion it is simply shown. Built by `pen_strike()` in `build.py`; never use a double line or two strokes.
+- **Safety net:** a fast fling, the End key or an anchor jump can skip reveal callbacks, so `site.js` reveals anything already scrolled past. Content must never stay invisible.
 - Counters count up once. Cards lift 4px on hover. Chart lines draw themselves.
 - All motion switches off under `prefers-reduced-motion`: content shows at once and nothing is scroll-linked.
 

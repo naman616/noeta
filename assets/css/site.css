@@ -605,7 +605,6 @@ a.card:hover .more span{background:var(--teal-700);border-color:var(--teal-700);
 .motion [data-sl="grow"]{transform-origin:50% 100%}
 .motion .arch,.motion .post-cover{overflow:hidden}
 .motion .post-cover[data-sl]{transform-origin:50% 50%}
-.post-card .post-cover{border-radius:inherit}
 .motion .rings{transform-origin:50% 50%;transition:none}
 .marquee{will-change:transform}
 .site-header{transition:background .35s,box-shadow .35s,border-color .35s,transform .45s var(--ease)}
@@ -689,3 +688,64 @@ a.card:hover .more span{background:var(--teal-700);border-color:var(--teal-700);
 .cookie-bar .btn .arr{display:none}
 .cookie-bar .btn--ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
 @media (max-width:640px){.cookie-bar{left:12px;right:12px;bottom:12px;max-width:none}}
+
+/* Pen-strike under the accent word (replaces the double line, 15 Dec 2026) */
+.pen-s{display:none}
+em.pen{position:relative;display:inline-block;white-space:nowrap}
+em.pen .pen-s{display:block;position:absolute;left:-3%;bottom:-.2em;width:106%;height:.44em;overflow:visible;pointer-events:none;color:var(--teal-600);
+  clip-path:inset(0 100% 0 0);transition:clip-path .85s cubic-bezier(.65,.05,.36,1) .35s;filter:drop-shadow(0 2px 6px rgba(0,0,0,.12))}
+.page-hero em.pen .pen-s,.dark em.pen .pen-s,.cta-card em.pen .pen-s,.hero em.pen .pen-s{color:var(--mint)}
+.is-in em.pen .pen-s,h1.is-in .pen-s,h2.is-in .pen-s{clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){em.pen .pen-s{clip-path:none;transition:none}}
+.page-hero h1{margin-bottom:30px}
+
+/* ===== UI fixes (15 Dec 2026 audit) ===== */
+html,body{overflow-x:clip}
+.f-news>*,.f-main>*,.cta-grid>*,.hero-grid>*,.svc-layout>*,.dl-grid>*{min-width:0}
+.f-sub .btn{white-space:nowrap}
+@media (min-width:901px){.steps-3{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.f-sub{padding-left:16px}.f-sub .btn{padding:10px 14px}.f-news h2{font-size:1.75rem}}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:20px}
+.post-card{border-radius:24px}
+
+/* ===== UI fixes, round 2 (15 Dec 2026) ===== */
+/* Packages: buttons and fee lines line up at the bottom of every card */
+.pkg .btn-row{margin-top:auto}
+.pkg .from{margin-top:0}
+/* Vertical step list (booking page): no timeline dots */
+.steps-v{grid-template-columns:1fr!important;gap:14px;padding-top:0}
+.steps-v::before,.steps-v .bar,.steps-v .step::before{display:none!important}
+.steps-v .step{padding:20px 22px}.steps-v .step .no{font-size:32px;margin-bottom:8px}
+/* Insights grid breathing room */
+.grid-3>.post-card{margin-bottom:18px}
+/* Folio labels wrap cleanly */
+.folio{flex-wrap:wrap;row-gap:4px}
+@media (max-width:640px){
+  .counters{grid-template-columns:1fr 1fr!important;gap:12px}
+  .counters>*{padding:18px 16px}
+  .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;border-radius:100px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs .tab,.tabs button{flex:none;white-space:nowrap}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:4px 14px}
+  .dl-actions a{display:inline-block}
+  .f-sub{flex-direction:column;align-items:stretch;border-radius:22px;padding:8px;gap:8px}
+  .f-sub input{padding:10px 12px}
+  .f-sub .btn{justify-content:center}
+  .f-sub-note{margin-left:4px}
+  .f-main{grid-template-columns:1fr 1fr!important;gap:28px 20px}
+  .f-brand{grid-column:1/-1}
+  .table-scroll{overflow:visible}
+  .compare,.compare thead,.compare tbody,.compare tr,.compare th,.compare td{display:block;width:100%}
+  .compare thead{display:none}
+  .compare tbody tr{border-bottom:1px solid var(--mist);padding:14px 16px}
+  .compare tbody tr:last-child{border-bottom:0}
+  .compare th,.compare td{border:0!important;padding:2px 0}
+  .compare tbody th{font-size:16px;margin-bottom:4px}
+  .compare td{color:var(--text);font-size:14.5px}
+}
+@media (max-width:640px){.dl-actions a,.dl-actions button{padding:5px 0}}
+.svc-board>*,.compare-cards>*,.split>*{min-width:0}
+@media (max-width:640px){.lrow a{grid-template-columns:30px 1fr 38px;gap:12px}.lrow .go{width:36px;height:36px}}
+
+@media (max-width:640px){.compare tbody th a,.compare td a{display:inline-block;padding:12px 0;margin:-12px 0}.cta-card a[href^="mailto"],.cta-card a[href^="tel"]{display:inline-block;padding:12px 0;margin:-12px 0}}
+form label a{display:inline-block;padding:3px 0}
